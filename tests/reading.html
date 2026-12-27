@@ -1,0 +1,18 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>书页</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;background:#f9f8f4;color:#25342f;font:16px 'Microsoft YaHei',sans-serif;padding:38px 22px}
+header,section,footer{display:flex;align-items:center;justify-content:space-between}header{font-size:22px;font-weight:bold}small{color:#627267;font-size:13px;font-weight:400}h1{font:700 34px SimSun,serif;margin:46px 0 12px}
+p{color:#6d776f;line-height:1.7;margin:0 0 26px}section{gap:18px;justify-content:flex-start;border-top:1px solid #dedfd8;padding:20px 0}i{width:76px;height:108px;background:#126657;color:#fff7dc;display:grid;place-items:center;box-shadow:inset 5px 0 #0002;border-radius:2px;font:24px SimSun;letter-spacing:4px;writing-mode:vertical-rl}section:nth-of-type(2) i{background:#983e2a}b{display:block;font-size:18px;margin:0 0 8px}
+button{display:block;font:inherit;color:white;border:0;border-radius:10px;background:#185e4b;padding:15px;width:100%;margin:18px auto;cursor:pointer}
+output{font:48px Georgia;display:block;margin:15px 0 50px}footer{font-size:13px;color:#667}
+</style>
+<header>书页<small>我的书架</small></header>
+<main><h1>正在读</h1><p>两本书，慢慢读。</p>
+<section><i>山川集</i><div><b>山川集</b><small>读到第 28 页</small></div></section>
+<section><i>海风</i><div><b>海风</b><small>读到第 17 页</small></div></section>
+<button onclick="edit()">记录进度</button></main>
+<script>
+const main=document.querySelector('main');
+function edit(){main.innerHTML='<h1>山川集</h1><p>本次读到</p><output>42 <small>页 / 176 页</small></output><button onclick="save()">保存进度</button>'}
+function save(){main.innerHTML='<h1>已保存</h1><p>下次从第 42 页继续阅读。</p><section><i>山川集</i><div><b>山川集</b><small>读到第 42 页</small></div></section>'}
+</script></html>

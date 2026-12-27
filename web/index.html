@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>DSH Verifier · 验收工作台</title>
+    <link rel="icon" href="/logo.svg" />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <aside>
+      <a class="brand" href="#groups"
+        ><img src="/logo.svg" alt="" width="32" height="32" />DSH Verifier</a
+      >
+      <nav></nav>
+      <footer>
+        <span id="connection">正在检查连接</span
+        ><small>本机服务 · v0.1.0</small>
+      </footer>
+    </aside>
+    <div class="paper">
+      <header>
+        <button class="mobile flat" id="menu" aria-label="导航菜单"></button>
+        <div id="crumb"></div>
+        <button id="refresh" class="flat">刷新</button>
+      </header>
+      <main></main>
+    </div>
+    <dialog id="panel">
+      <div class="head">
+        <h2></h2>
+        <button id="close" class="flat" aria-label="关闭"></button>
+      </div>
+      <section></section>
+    </dialog>
+    <dialog id="viewer">
+      <button id="dismiss" aria-label="关闭大图"></button
+      ><img alt="验收大图" id="large" />
+    </dialog>
+    <div id="error" role="alert" hidden></div>
+    <script src="/app.js"></script>
+  </body>
+</html>

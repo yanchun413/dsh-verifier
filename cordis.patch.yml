@@ -1,0 +1,5 @@
+- insert:
+    - id: dsh-verifier
+      name: 'dsh-verifier'
+      inject: [agents, tools, systemPrompt]
+      config: {}

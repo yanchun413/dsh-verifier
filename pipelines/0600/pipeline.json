@@ -1,0 +1,140 @@
+{
+  "code": "0600",
+  "name": "功能升级",
+  "priority": 600,
+  "nodes": [
+    {
+      "name": "增量设计",
+      "task": "列明已有行为、新需求、兼容性和旧数据回归要求。path UTF-8 .md，≤24000 字符。## 目标、## 操作步骤、## 预期结果各一次，填写正文。可附一个 journey，1–8 行 click 名称或 expect 文字，末行 expect。",
+      "check": "plan",
+      "rule": "M001 检查标题、正文及 journey 格式。",
+      "rollback": 1,
+      "routes": {},
+      "pattern": "",
+      "steps": [],
+      "materials": {
+        "M1": "方案 Markdown"
+      },
+      "links": {
+        "M001": [
+          "M1"
+        ]
+      }
+    },
+    {
+      "name": "开发与打包",
+      "task": "path 已签名 .apk。",
+      "check": "apk",
+      "rule": "B001 校验签名、包名和启动入口，记录 SHA-256。",
+      "rollback": 2,
+      "routes": {},
+      "pattern": "",
+      "steps": [],
+      "materials": {
+        "M1": "签名 APK"
+      },
+      "links": {
+        "B001": [
+          "M1"
+        ]
+      }
+    },
+    {
+      "name": "运行验证",
+      "task": "path 同一 .apk。note 写明安装、启动、操作结果。evidence 本次证据 1–200 个，图片≤180 张，每张≤2000万像素，送审编码总长≤2400万字符。格式 .csv .jpeg .jpg .js .json .log .md .png .ps1 .py .sh .txt .webp .xml。本次说明、报告及文字证据合计≤600000 字符。",
+      "check": "device",
+      "rule": "E001 核对包摘要、说明和证据文件。实际结果交产品验收。",
+      "rollback": 3,
+      "routes": {},
+      "pattern": "",
+      "steps": [],
+      "materials": {
+        "M1": "已验证的 APK",
+        "M2": "本次运行实测记录",
+        "M3": "实操说明"
+      },
+      "links": {
+        "B103": [
+          "M1"
+        ],
+        "E103": [
+          "M2"
+        ],
+        "E104": [
+          "M2"
+        ],
+        "M103": [
+          "M3"
+        ],
+        "E001": [
+          "M1",
+          "M2",
+          "M3"
+        ]
+      }
+    },
+    {
+      "name": "产品验收",
+      "task": "path 测试报告 .md，写明操作及结果。evidence 本次证据 1–200 个，图片≤180 张，每张≤2000万像素，送审编码总长≤2400万字符。格式 .csv .jpeg .jpg .js .json .log .md .png .ps1 .py .sh .txt .webp .xml。本次说明、报告及文字证据合计≤600000 字符。不继承证据，可重交同版文件。换包单交新 .apk 回到打包。",
+      "check": "review",
+      "rule": "A001 报告未写明所测操作或实际结果。\nA002 缺少安装、启动或核心操作的实测依据，标明缺哪一步。自述、源码不能单独作证。\nA003 证据互相矛盾或显示测错版本，指出冲突证据。\nA004 实测显示崩溃、入口无效或结果违反用户明确要求。列出证据与偏差。仅缺证据归 A002。",
+      "rollback": 4,
+      "routes": {
+        "A001": 4,
+        "A002": 4,
+        "A003": 3,
+        "A004": 2
+      },
+      "pattern": "",
+      "steps": [],
+      "materials": {
+        "M1": "验收报告 Markdown",
+        "M2": "本次验收附件"
+      },
+      "links": {
+        "A001": [
+          "M1"
+        ],
+        "A002": [
+          "M2"
+        ],
+        "A003": [
+          "M1",
+          "M2"
+        ],
+        "A004": [
+          "M2"
+        ],
+        "E104": [
+          "M2"
+        ],
+        "A101": [
+          "M1"
+        ],
+        "E103": [
+          "M2"
+        ]
+      }
+    },
+    {
+      "name": "成果核验",
+      "task": "path 工作目录内最终 .apk，无需上传。",
+      "check": "apk",
+      "rule": "B002 复核签名与已验收包 SHA-256。",
+      "rollback": 5,
+      "routes": {},
+      "pattern": "",
+      "steps": [],
+      "materials": {
+        "M1": "签名 APK"
+      },
+      "links": {
+        "B002": [
+          "M1"
+        ]
+      }
+    }
+  ],
+  "scope": "为已有 Android 应用增加功能。",
+  "state": "enabled"
+}

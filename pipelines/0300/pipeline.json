@@ -1,0 +1,161 @@
+{
+  "code": "0300",
+  "name": "标杆模仿开发",
+  "priority": 300,
+  "nodes": [
+    {
+      "name": "标杆产品获取",
+      "task": "note 写明名称、平台、版本、来源、运行结果。evidence 提交截图，失败也提交本次实测证据。",
+      "check": "obtain",
+      "rule": "R101 核实来源及实际运行结果。",
+      "rollback": 1,
+      "routes": {},
+      "pattern": "",
+      "steps": [],
+      "materials": {
+        "M1": "标杆来源及实测结果",
+        "M2": "来源及运行证据"
+      },
+      "links": {
+        "R101": [
+          "M1"
+        ],
+        "R102": [
+          "M2"
+        ],
+        "R103": [
+          "M2"
+        ]
+      }
+    },
+    {
+      "name": "标杆产品了解",
+      "task": "evidence 提交各编号开头的 Markdown 文档及配图。用编号标注引用。",
+      "check": "study",
+      "rule": "R201 逐份核对资料，五项联合裁决。",
+      "rollback": 2,
+      "routes": {},
+      "pattern": "",
+      "steps": [],
+      "materials": {
+        "M1": "调研文档",
+        "M2": "对应配图"
+      },
+      "links": {
+        "R201": [
+          "M1"
+        ],
+        "R202": [
+          "M2"
+        ],
+        "R203": [
+          "M1"
+        ],
+        "R204": [
+          "M1",
+          "M2"
+        ]
+      }
+    },
+    {
+      "name": "开发与打包",
+      "task": "path 工作目录内的 .apk",
+      "check": "apk",
+      "rule": "B001 验证签名、包名、启动入口。",
+      "rollback": 3,
+      "routes": {},
+      "pattern": "",
+      "steps": [],
+      "materials": {
+        "M1": "签名 APK"
+      },
+      "links": {
+        "B001": [
+          "M1"
+        ]
+      }
+    },
+    {
+      "name": "运行验证",
+      "task": "path 同一 .apk，note 描述安装、启动与操作，evidence 提供运行截图和证据。",
+      "check": "device",
+      "rule": "R401 提交运行截图。APK 摘要须与构建一致，实操说明不能为空。",
+      "rollback": 4,
+      "routes": {},
+      "pattern": "",
+      "steps": [],
+      "materials": {
+        "M1": "已验证的 APK",
+        "M2": "本次运行实测记录",
+        "M3": "实操说明"
+      },
+      "links": {
+        "B103": [
+          "M1"
+        ],
+        "E103": [
+          "M2"
+        ],
+        "E104": [
+          "M2"
+        ],
+        "M103": [
+          "M3"
+        ],
+        "R401": [
+          "M2"
+        ]
+      }
+    },
+    {
+      "name": "标杆品质对比验收",
+      "task": "path 本次 .md 实测报告，note 说明范围，evidence 提交对应截图与实测证据。",
+      "check": "compare",
+      "rule": "R501 对照当前已通过的标杆资料核验核心玩法和质量。",
+      "rollback": 5,
+      "routes": {},
+      "pattern": "",
+      "steps": [],
+      "materials": {
+        "M1": "对比报告 Markdown",
+        "M2": "实际操作证据"
+      },
+      "links": {
+        "R501": [
+          "M1",
+          "M2"
+        ],
+        "R502": [
+          "M1",
+          "M2"
+        ],
+        "R503": [
+          "M2"
+        ],
+        "R504": [
+          "M1"
+        ]
+      }
+    },
+    {
+      "name": "成果核验",
+      "task": "path 最终保存在工作区的 .apk",
+      "check": "apk",
+      "rule": "B002 核对签名与 SHA-256。",
+      "rollback": 6,
+      "routes": {},
+      "pattern": "",
+      "steps": [],
+      "materials": {
+        "M1": "签名 APK"
+      },
+      "links": {
+        "B002": [
+          "M1"
+        ]
+      }
+    }
+  ],
+  "scope": "标杆游戏或应用的调研及 Android 开发，参考玩法和功能，采用原创表达。",
+  "state": "enabled"
+}
