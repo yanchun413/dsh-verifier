@@ -19,5 +19,16 @@
   "engines": {
     "dsh": ">=0.3.0-rc.2 <0.4.0"
   },
-  "description": "DeepSeek Harness local task-group and verification service (FastAPI + DSH plugin + web console)."
+  "description": "DeepSeek Harness local task-group and verification service (FastAPI + DSH plugin + web console).",
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "verifier",
+    "pipeline",
+    "workflow"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
 }
